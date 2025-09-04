@@ -161,7 +161,103 @@ function createAllShapes(){
     
     answerColor = getColor();
 
-    for (i = 1, i <= 10; i = i - 1){
+    for (i = 1, i <= 10; i = i - 1;){
+        if (Math.random() >0.3 || (answerIndex)){
+            shape = getShape();
+            width = getShapeWidth(maxWidth);
+            height = getShapeHeight(maxHeight);
+
+            if (shape == "Circle" || shape == "Square"){
+                height = Math.min(width,height);
+                width = height;
+            }
+            if (i == answerIndex){
+                left = getShapeLeft(answerIndex, maxWidth,width);
+                top = getShapeTop(answerIndex,maxHeight,height);
+                drawOneShape("answer",shape,answerColor,height,width,top,left);
+                document.getElementById("instructions").innerHTML = answerColor + "<BR>" + shape;
+                document.getElementById("answer").innerHTML = "";
+                createdTime = Date.now();
+
+            }  else{
+
+                left = getShapeLeft(i,maxWidth,width);
+                top = getShapeTop(i,maxWidth,height);
+                do {
+                    color = getColor();
+                }while (color === answerColor);
+                idName = "shape" + i
+                drawOneShape(idName,shape,color,height,width,top,left)
+
+            }
+
+
+        }
+
     
     }
+    return createTime;
+}
+
+function getShape(){
+    var shapes = ["Square","Circle","Rect","Oval"];
+    var i = Math.floor(Math.random()*4);
+    return shapes[i]
+
+}
+
+function getColor(){
+
+    var colors = ["Green","Blue","Red","Orange","Pink","Yellow","Purple","Black","Gray","Cyan"]
+
+    var i = Math.floor(Math.random()*10);
+
+    return colors[i];
+
+}
+
+function getShapeWidth(maxWidth){
+    return Math.max(20,Math.floor(Math.random() * (maxWidth + 1)));
+}
+
+
+function getShapeHeight(maxHeight) {
+
+    return Math.max(20,Math.floor(Math.random() * maxHeight + 1));
+
+}
+
+function getShapeLeft(index,maxWidth,width){
+    if (index > 5)
+        index = index - 5
+    return Math.floor(Math.floor(Math.random() * (maxWidth - width + 1)) + ((index - 1) * maxWidth));
+}
+
+function getShapeTop(index,maxHeight,height){
+    if (index <= 5)
+        return Math.floor(Math.random() * (maxHeight - height + 1));
+    else
+        return Math.floor(Math.random() * (maxHeight- height + 1)) + maxHeight;
+}
+
+function drawOneShape(idName,shape,color,height,width,top,left){
+    if (shape === "Circle"){
+        document.getElementById(idName).style.borderRadius = 0.5 * width + "px";
+    }
+    else if (shape === "oval"){
+        document.getElementById(idName).style.borderRadius = 0.5 * width + "px / " + 0.5 * height + "px"
+        //Border radius = 0.5 * width + "px / " + 0.5 * height + "px"
+    } else {
+        document.getElementById(idName).style.borderRadius = 0 ;
+        //Border Raidus = 0
+    }
+    document.getElementById(idName).style.top = top + "px";
+    
+    document.getElementById(idName).style.left = left + "px";
+
+    document.getElementById(idName).style.width = width + "px";
+
+    document.getElementById(idName).style.height = height + "px";
+    
+
 }
